@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>USDJPY Liquidity Monitor</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero panel">
+        <div>
+          <p class="eyebrow">Monitor web gratuito · USDJPY</p>
+          <h1>Liquidity & Volume Aggression Monitor</h1>
+          <p class="disclaimer">
+            Painel educacional para estimar agressão de volume, absorção e zonas de liquidez usando ticks/velas. Forex spot não possui volume centralizado; use como apoio, não como recomendação financeira.
+          </p>
+        </div>
+        <div class="price-card" aria-live="polite">
+          <span class="label">USDJPY</span>
+          <strong id="lastPrice">--</strong>
+          <small id="lastUpdate">Aguardando dados...</small>
+        </div>
+      </section>
+
+      <section class="grid metrics" aria-label="Indicadores principais">
+        <article class="panel metric-card">
+          <span>Pressão compradora</span>
+          <strong id="buyPressure">0%</strong>
+          <div class="meter"><i id="buyMeter"></i></div>
+        </article>
+        <article class="panel metric-card">
+          <span>Pressão vendedora</span>
+          <strong id="sellPressure">0%</strong>
+          <div class="meter sell"><i id="sellMeter"></i></div>
+        </article>
+        <article class="panel metric-card">
+          <span>Volume vs média 20</span>
+          <strong id="volumeRatio">0.0x</strong>
+          <small id="volumeStatus">Sem anomalia</small>
+        </article>
+        <article class="panel metric-card">
+          <span>Spread estimado</span>
+          <strong id="spread">--</strong>
+          <small>bid/ask sintético ou API</small>
+        </article>
+      </section>
+
+      <section class="grid dashboard">
+        <article class="panel chart-panel">
+          <div class="panel-title">
+            <h2>Preço e volume de ticks</h2>
+            <button id="soundToggle" type="button">🔕 Som desligado</button>
+          </div>
+          <canvas id="marketChart" height="140"></canvas>
+        </article>
+
+        <aside class="panel alert-panel">
+          <h2>Alerta operacional</h2>
+          <div id="signalBadge" class="signal neutral">NEUTRO</div>
+          <p id="signalText">Aguardando confirmação de volume, direção e liquidez.</p>
+          <dl>
+            <div><dt>Liquidez acima</dt><dd id="upperLiquidity">--</dd></div>
+            <div><dt>Liquidez abaixo</dt><dd id="lowerLiquidity">--</dd></div>
+            <div><dt>Absorção</dt><dd id="absorption">--</dd></div>
+            <div><dt>Confiança</dt><dd id="confidence">0%</dd></div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="panel setup">
+        <h2>Como ligar dados em tempo real</h2>
+        <ol>
+          <li>Hospede estes arquivos no GitHub Pages, Netlify ou qualquer servidor estático.</li>
+          <li>Edite <code>DATA_FEED_URL</code> no <code>script.js</code> para apontar para seu WebSocket/API Python com dados do MT5.</li>
+          <li>Envie mensagens JSON com <code>price</code>, <code>bid</code>, <code>ask</code> e <code>tickVolume</code>. Sem feed, o painel usa simulação para demonstração.</li>
+        </ol>
+      </section>
+    </main>
+  </body>
+</html>
